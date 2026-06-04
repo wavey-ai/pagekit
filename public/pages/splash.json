@@ -5,6 +5,7 @@
   "sections": [
     {
       "id": "section-intro",
+      "photoCredit": "Photo courtesy of pagekit.",
       "headline": "pages that hold the image",
       "lede": "A reusable static page system with a local editor and a mobile scroll latch.",
       "body": "Use it for campaign pages, product stories, artist pages, release notes, or any section that wants text and media to feel physically connected.\n\n### Edit locally\nRun the dev server, open the admin route, drop in images, save, and commit the JSON plus assets.",
@@ -30,6 +31,7 @@
     },
     {
       "id": "section-assets",
+      "photoCredit": "Media prepared locally.",
       "headline": "save files, not state",
       "lede": "The editor writes image assets and page JSON directly into your project.",
       "body": "There is no hosted CMS hidden behind the template. The dev server exists to manage files locally; deployment is just static files.\n\n- Uploads are resized in the browser before save.\n- Asset names are content-hashed.\n- Deleted assets can be cleaned up on save.",

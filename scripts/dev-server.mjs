@@ -147,7 +147,7 @@ async function normalizePageForWrite(input, pageSlug) {
     const id = cleanSlug(section.id || `section-${index + 1}`, `section-${index + 1}`);
     const normalized = {
       id,
-      kicker: String(section.kicker || ""),
+      photoCredit: String(section.photoCredit || ""),
       headline: String(section.headline || ""),
       lede: String(section.lede || ""),
       body: String(section.body || ""),

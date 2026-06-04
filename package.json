@@ -5,6 +5,21 @@
   "license": "MIT",
   "type": "module",
   "private": false,
+  "exports": {
+    ".": "./src/page-renderer.js",
+    "./package.json": "./package.json",
+    "./client-data.js": "./src/client-data.js",
+    "./icons.js": "./src/icons.js",
+    "./latch.js": "./src/latch.js",
+    "./page-renderer.js": "./src/page-renderer.js",
+    "./page-template.css": "./src/page-template.css",
+    "./page.html": "./src/page.html",
+    "./admin/admin.css": "./src/admin/admin.css",
+    "./admin/admin.js": "./src/admin/admin.js",
+    "./admin/index.html": "./src/admin/index.html",
+    "./scripts/build.mjs": "./scripts/build.mjs",
+    "./scripts/dev-server.mjs": "./scripts/dev-server.mjs"
+  },
   "scripts": {
     "dev": "node scripts/dev-server.mjs --serve --watch",
     "build": "node scripts/build.mjs",

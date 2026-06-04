@@ -16,9 +16,15 @@ const seriesDefaultRows = 2;
 const seriesMinRows = 1;
 const seriesMaxRows = 6;
 
-const pageSlug = cleanSlug(location.pathname.split("/").filter(Boolean)[1] || "splash", "splash");
-const adminDataUrl = `/admin/${pageSlug}/data`;
-const staticJsonUrl = `/pages/${pageSlug}.json`;
+const adminRoot = document.querySelector("[data-lpk-admin]") || document.body;
+const pageSlug = cleanSlug(
+  adminRoot.dataset.lpkPage || location.pathname.split("/").filter(Boolean)[1] || "splash",
+  "splash",
+);
+const adminDataUrl = adminRoot.dataset.lpkAdminData || `/admin/${pageSlug}/data`;
+const staticJsonUrl = adminRoot.dataset.lpkJson || `/pages/${pageSlug}.json`;
+const previewPath = adminRoot.dataset.lpkPreviewPath || `/${pageSlug}/`;
+const saveLabel = adminRoot.dataset.lpkSaveLabel || `public/pages/${pageSlug}.json`;
 
 const state = {
   page: {
@@ -189,7 +195,7 @@ function normalizeSeriesGrid(seriesGrid = null) {
 function normalizeSection(section = {}, index = 0) {
   return {
     id: cleanSlug(section.id || createId(`section-${index + 1}`), `section-${index + 1}`),
-    kicker: text(section.kicker || section.photoCredit),
+    photoCredit: text(section.photoCredit),
     headline: text(section.headline),
     lede: text(section.lede),
     body: text(section.body),
@@ -470,7 +476,7 @@ function renderSection(section, index) {
   const fragment = els.sectionTemplate.content.cloneNode(true);
   const title = fragment.querySelector(".lpk-section-title");
   const headline = fragment.querySelector(".lpk-headline-input");
-  const kicker = fragment.querySelector(".lpk-kicker-input");
+  const photoCredit = fragment.querySelector(".lpk-photo-credit-input");
   const lede = fragment.querySelector(".lpk-lede-input");
   const body = fragment.querySelector(".lpk-body-input");
   const sectionImages = fragment.querySelector(".lpk-section-image-list");
@@ -489,7 +495,7 @@ function renderSection(section, index) {
 
   title.textContent = sectionTitle(section, index);
   headline.value = section.headline;
-  kicker.value = section.kicker;
+  photoCredit.value = section.photoCredit;
   lede.value = section.lede;
   body.value = section.body;
   seriesEditor.hidden = !section.seriesGrid;
@@ -502,8 +508,8 @@ function renderSection(section, index) {
     section.headline = headline.value;
     markDirty();
   });
-  kicker.addEventListener("input", () => {
-    section.kicker = kicker.value;
+  photoCredit.addEventListener("input", () => {
+    section.photoCredit = photoCredit.value;
     markDirty();
   });
   lede.addEventListener("input", () => {
@@ -659,11 +665,11 @@ async function savePage() {
   state.assetsToDelete.clear();
   state.dirty = false;
   render();
-  setStatus(`Saved ${state.page.sections.length} sections to public/pages/${pageSlug}.json.`);
+  setStatus(`Saved ${state.page.sections.length} sections to ${saveLabel}.`);
 }
 
 els.pageName.textContent = pageSlug;
-els.previewLink.href = `/${pageSlug}/`;
+els.previewLink.href = previewPath;
 els.title.addEventListener("input", () => {
   state.page.title = els.title.value;
   markDirty();

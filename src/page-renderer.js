@@ -99,14 +99,6 @@ function createTextPanel(section, assetBasePath) {
   content.className = "lpk-content";
   content.dataset.lpkContent = "";
 
-  const kickerValue = text(section.kicker || section.photoCredit).trim();
-  if (kickerValue) {
-    const kicker = document.createElement("p");
-    kicker.className = "lpk-kicker";
-    kicker.textContent = kickerValue;
-    content.appendChild(kicker);
-  }
-
   const headline = document.createElement("h1");
   headline.className = "lpk-headline";
   headline.textContent = text(section.headline).trim();
@@ -125,12 +117,16 @@ function createTextPanel(section, assetBasePath) {
   }
 
   content.append(headline, lede, body, bullets);
-  content.hidden = !(headline.textContent || lede.textContent || body.children.length || bullets.children.length || kickerValue);
+  content.hidden = !(headline.textContent || lede.textContent || body.children.length || bullets.children.length);
   return content;
 }
 
-function chooseSectionImage(section) {
-  const images = list(section.images).filter((image) => previewSrc(image?.src));
+function hostElement(root) {
+  return root?.closest?.("[data-lpk-page]") || document.querySelector("[data-lpk-page]");
+}
+
+function chooseSectionImage(section, assetBasePath) {
+  const images = list(section.images).filter((image) => previewSrc(image?.src, assetBasePath));
   if (!images.length) return null;
   if (section.randomizeImages === true) {
     return images[Math.floor(Math.random() * images.length)];
@@ -144,7 +140,7 @@ function normalizeImageFormat(value) {
 }
 
 function createArtStack(section, index, assetBasePath) {
-  const selectedImage = chooseSectionImage(section);
+  const selectedImage = chooseSectionImage(section, assetBasePath);
   if (!selectedImage) return null;
 
   const art = document.createElement("section");
@@ -162,6 +158,15 @@ function createArtStack(section, index, assetBasePath) {
   image.loading = index === 0 ? "eager" : "lazy";
 
   frame.appendChild(image);
+  const photoCreditValue = text(section.photoCredit).trim();
+  if (photoCreditValue) {
+    art.classList.add("has-photo-credit");
+    const photoCredit = document.createElement("p");
+    photoCredit.className = "lpk-photo-credit";
+    photoCredit.textContent = photoCreditValue;
+    art.append(frame, photoCredit);
+    return art;
+  }
   art.appendChild(frame);
   return art;
 }
@@ -200,11 +205,15 @@ function renderSection(section, index, options) {
 
 export async function renderLatchedPage({
   root = document.querySelector("[data-lpk-sections]"),
-  page = document.querySelector("[data-lpk-page]")?.dataset.lpkPage || pageSlugFromLocation(),
-  jsonUrl = document.querySelector("[data-lpk-json]")?.dataset.lpkJson,
+  page,
+  jsonUrl,
   assetBasePath = "/",
 } = {}) {
   if (!root) return null;
+  const host = hostElement(root);
+  page = page || host?.dataset.lpkPage || pageSlugFromLocation();
+  jsonUrl = jsonUrl || host?.dataset.lpkJson;
+  assetBasePath = host?.dataset.lpkAssetBase || assetBasePath;
   const url = jsonUrl || `/pages/${page}.json`;
   const response = await fetch(url, { cache: "no-store" });
   if (!response.ok) {

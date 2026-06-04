@@ -17,6 +17,8 @@
   --lpk-frame-width: 1240px;
   --lpk-fixed-top-height: 0px;
   --lpk-foreground-width: min(640px, calc(100vw - 24px));
+  --lpk-photo-credit-track: 18px;
+  --lpk-photo-credit-gap: 8px;
 }
 
 * {
@@ -113,15 +115,6 @@ body.lpk-page {
 
 .lpk-content[hidden] {
   display: none;
-}
-
-.lpk-kicker {
-  margin: 0;
-  font-family: var(--lpk-font);
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .lpk-headline {
@@ -316,17 +309,50 @@ body.lpk-page {
 }
 
 .lpk-art-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   width: var(--lpk-foreground-width);
   justify-self: end;
 }
 
+.lpk-art-stack.has-photo-credit {
+  grid-template-columns: minmax(0, 1fr) var(--lpk-photo-credit-track);
+  column-gap: var(--lpk-photo-credit-gap);
+}
+
 .lpk-poster-frame {
+  grid-column: 1;
+  grid-row: 1;
   width: 100%;
   overflow: hidden;
   background: transparent;
+}
+
+.lpk-photo-credit {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  justify-self: start;
+  max-height: 100%;
+  margin: 0;
+  color: var(--lpk-ink);
+  font-family: var(--lpk-font);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  overflow: hidden;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+}
+
+.lpk-art-stack:not(.has-photo-credit) .lpk-photo-credit {
+  display: none;
 }
 
 .lpk-poster-frame.is-portrait {
@@ -454,7 +480,6 @@ body.lpk-page {
   .lpk-art-stack {
     grid-area: 1 / 1;
     justify-self: start;
-    align-items: flex-start;
     width: 100%;
     max-width: min(var(--lpk-foreground-width), 100%);
     position: relative;

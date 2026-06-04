@@ -49,6 +49,7 @@ Each page is a JSON file in `public/pages/`.
   "sections": [
     {
       "id": "section-intro",
+      "photoCredit": "Photo by Example Artist.",
       "headline": "make it visible",
       "lede": "Short high-impact copy.",
       "body": "Long-form copy. Use **bold**, *emphasis*, ==highlight==, and ### headings.",
@@ -78,7 +79,23 @@ Copy or publish the files under `src/` and include:
 ```
 
 The renderer fetches `/pages/splash.json` by default. Set
-`data-lpk-json="/path/to/page.json"` on the main element to override it.
+`data-lpk-json="/path/to/page.json"` on the main element to override it. Set
+`data-lpk-asset-base="./"` when relative asset paths should resolve beside the
+current page instead of from the domain root.
+
+For the admin UI, put configuration on the body or another `[data-lpk-admin]`
+element:
+
+```html
+<body
+  class="lpk-admin-page"
+  data-lpk-admin
+  data-lpk-page="splash"
+  data-lpk-json="./splash/splash.json"
+  data-lpk-admin-data="/admin/splash/data"
+  data-lpk-preview-path="./"
+  data-lpk-save-label="web/splash/splash.json">
+```
 
 ## Styling
 
