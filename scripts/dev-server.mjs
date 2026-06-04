@@ -26,7 +26,7 @@ const server = createServer(async (request, response) => {
 });
 
 server.listen(port, () => {
-  console.log(`Latched Page Kit dev server: http://localhost:${port}/`);
+  console.log(`pagekit dev server: http://localhost:${port}/`);
   console.log(`Admin: http://localhost:${port}/admin/${defaultPage}/`);
 });
 

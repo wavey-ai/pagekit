@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "title": "Latched Page Kit",
+  "title": "pagekit",
   "description": "A JSON-driven page with local editing and mobile media latch scrolling.",
   "sections": [
     {

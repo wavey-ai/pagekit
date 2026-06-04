@@ -1,4 +1,4 @@
-# Latched Page Kit
+# pagekit
 
 Reusable static page templates extracted from the Bitneedle splash page.
 

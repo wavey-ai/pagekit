@@ -1,5 +1,5 @@
 {
-  "name": "latched-page-kit",
+  "name": "pagekit",
   "version": "0.1.0",
   "description": "Static JSON page templates with a local admin editor and mobile media latch scrolling.",
   "license": "MIT",
