@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" role="img" aria-label="Abstract poster blocks">
+  <rect width="1080" height="1920" fill="#111"/>
+  <rect x="72" y="96" width="936" height="420" fill="#ff2e88"/>
+  <rect x="72" y="560" width="396" height="1110" fill="#fff252"/>
+  <rect x="512" y="560" width="496" height="520" fill="#33d6ff"/>
+  <rect x="512" y="1124" width="496" height="546" fill="#ef3b35"/>
+  <circle cx="770" cy="820" r="188" fill="#111"/>
+  <circle cx="770" cy="820" r="72" fill="#fff252"/>
+  <rect x="72" y="1714" width="936" height="110" fill="#fff"/>
+  <text x="96" y="1792" fill="#111" font-family="Arial Black, Impact, sans-serif" font-size="72">LATCHED PAGE</text>
+</svg>

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "title": "Latched Page Kit",
+  "description": "A JSON-driven page with local editing and mobile media latch scrolling.",
+  "sections": [
+    {
+      "id": "section-intro",
+      "headline": "pages that hold the image",
+      "lede": "A reusable static page system with a local editor and a mobile scroll latch.",
+      "body": "Use it for campaign pages, product stories, artist pages, release notes, or any section that wants text and media to feel physically connected.\n\n### Edit locally\nRun the dev server, open the admin route, drop in images, save, and commit the JSON plus assets.",
+      "images": [
+        {
+          "src": "assets/pages/splash/sample-poster.svg",
+          "alt": "Abstract poster blocks",
+          "format": "portrait"
+        }
+      ],
+      "bullets": [
+        {
+          "type": "text",
+          "text": "Static deploy output with local-only saves.",
+          "icon": "core"
+        },
+        {
+          "type": "text",
+          "text": "Mobile copy latches to the poster as the image scrolls under it.",
+          "icon": "pin"
+        }
+      ]
+    },
+    {
+      "id": "section-assets",
+      "headline": "save files, not state",
+      "lede": "The editor writes image assets and page JSON directly into your project.",
+      "body": "There is no hosted CMS hidden behind the template. The dev server exists to manage files locally; deployment is just static files.\n\n- Uploads are resized in the browser before save.\n- Asset names are content-hashed.\n- Deleted assets can be cleaned up on save.",
+      "images": [
+        {
+          "src": "assets/pages/splash/sample-square.svg",
+          "alt": "Square abstract media tile",
+          "format": "square"
+        }
+      ],
+      "bullets": [
+        {
+          "type": "image",
+          "src": "assets/pages/splash/sample-square.svg",
+          "alt": "Sample square image"
+        }
+      ]
+    }
+  ]
+}

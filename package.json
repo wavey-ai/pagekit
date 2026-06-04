@@ -1,0 +1,20 @@
+{
+  "name": "latched-page-kit",
+  "version": "0.1.0",
+  "description": "Static JSON page templates with a local admin editor and mobile media latch scrolling.",
+  "license": "MIT",
+  "type": "module",
+  "private": false,
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs --serve --watch",
+    "build": "node scripts/build.mjs",
+    "check": "node --check scripts/dev-server.mjs && node --check scripts/build.mjs && node --check src/client-data.js && node --check src/icons.js && node --check src/latch.js && node --check src/page-renderer.js && node --check src/admin/admin.js"
+  },
+  "files": [
+    "src",
+    "scripts",
+    "public",
+    "README.md",
+    "LICENSE"
+  ]
+}

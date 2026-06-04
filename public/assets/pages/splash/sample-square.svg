@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" role="img" aria-label="Square abstract media tile">
+  <rect width="1080" height="1080" fill="#101010"/>
+  <rect x="76" y="76" width="928" height="928" fill="#fff252"/>
+  <rect x="152" y="152" width="776" height="284" fill="#ff2e88"/>
+  <rect x="152" y="484" width="356" height="444" fill="#33d6ff"/>
+  <rect x="556" y="484" width="372" height="444" fill="#ef3b35"/>
+  <circle cx="540" cy="540" r="182" fill="#101010"/>
+  <circle cx="540" cy="540" r="66" fill="#fff"/>
+</svg>
